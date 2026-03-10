@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest>
+  <control namespace="TSematho" constructor="EditableGridView" version="1.0.0"
+    display-name-key="EditableGridView_Display_Key"
+    description-key="EditableGridView_Desc_Key"
+    control-type="standard"
+    api-version="1.3.0">
+
+    <!-- ========================= PROPERTIES ========================= -->
+    <property
+      name="allowAddNew"
+      display-name-key="Allow_Add_New_Key"
+      description-key="Allow_Add_New_Desc_Key"
+      of-type="TwoOptions"
+      usage="input"
+      required="false" />
+
+    <property
+      name="allowDelete"
+      display-name-key="Allow_Delete_Key"
+      description-key="Allow_Delete_Desc_Key"
+      of-type="TwoOptions"
+      usage="input"
+      required="false" />
+
+    <property
+      name="allowEdit"
+      display-name-key="Allow_Edit_Key"
+      description-key="Allow_Edit_Desc_Key"
+      of-type="TwoOptions"
+      usage="input"
+      required="false" />
+
+    <property
+      name="enableSearch"
+      display-name-key="Enable_Search_Key"
+      description-key="Enable_Search_Desc_Key"
+      of-type="TwoOptions"
+      usage="input"
+      required="false" />
+
+    <property
+      name="enableExport"
+      display-name-key="Enable_Export_Key"
+      description-key="Enable_Export_Desc_Key"
+      of-type="TwoOptions"
+      usage="input"
+      required="false" />
+
+    <property
+      name="pageSize"
+      display-name-key="Page_Size_Key"
+      description-key="Page_Size_Desc_Key"
+      of-type="Whole.None"
+      usage="input"
+      required="false" />
+
+    <property
+      name="primaryColor"
+      display-name-key="Primary_Color_Key"
+      description-key="Primary_Color_Desc_Key"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false" />
+
+    <!-- ========================= DATA SET ========================= -->
+    <data-set
+      name="sampleDataSet"
+      display-name-key="Dataset_Display_Key"
+      cds-data-set-options="enableNavigation:false; enableEditing:false; enablePaging:true; filterBarVisible:false;">
+    </data-set>
+
+    <!-- ========================= RESOURCES ========================= -->
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/EditableGridView.css" order="1" />
+    </resources>
+
+  </control>
+</manifest>
