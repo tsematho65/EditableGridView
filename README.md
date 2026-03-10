@@ -31,13 +31,22 @@ A **fully-featured editable grid** PowerApps Component Framework (PCF) control f
 
 ```
 EditableGridView/
+├── dist/
+│   └── EditableGridView_1_0_0_0_managed.zip  # Pre-built managed solution (ready to import)
 ├── EditableGridView/                  # PCF control source
 │   ├── ControlManifest.Input.xml      # Component manifest (inputs, dataset, resources)
 │   ├── index.ts                       # Main TypeScript implementation
+│   ├── types/
+│   │   └── ComponentFramework.d.ts    # ComponentFramework namespace declarations
 │   ├── css/
 │   │   └── EditableGridView.css       # Fluent UI-inspired stylesheet
 │   └── generated/
 │       └── ManifestTypes.d.ts         # Auto-generated type definitions
+├── Solution/
+│   ├── solution.xml                   # Power Platform solution manifest (Managed=1)
+│   └── [Content_Types].xml            # OPC content-types for the ZIP package
+├── scripts/
+│   └── build-solution.js              # Node.js script: compile + pack solution ZIP
 ├── package.json                       # npm dependencies & scripts
 ├── tsconfig.json                      # TypeScript configuration
 ├── EditableGridView.pcfproj           # PCF project file
@@ -68,12 +77,27 @@ EditableGridView/
 - [Node.js](https://nodejs.org/) v18+
 - [Microsoft Power Platform CLI (PAC)](https://aka.ms/power-platform-cli)
 
-### Build
+### Build (PCF bundle only)
 
 ```bash
 npm install
 npm run build
 ```
+
+### Build Managed Solution ZIP
+
+```bash
+npm install
+npm run build:solution
+```
+
+This compiles the PCF control and packages everything into a ready-to-import managed solution:
+
+```
+dist/EditableGridView_1_0_0_0_managed.zip
+```
+
+> **TIP:** A pre-built managed solution ZIP is already committed in the [`dist/`](dist/) folder — you can import it directly without building locally.
 
 ### Run in Test Harness
 
@@ -83,15 +107,16 @@ npm start
 
 This opens a local test harness at `http://localhost:8181` where you can supply mock data.
 
-### Pack for Deployment
+### Import the Managed Solution into Power Platform
 
-```bash
-pac solution init --publisher-name TSematho --publisher-prefix ts
-pac solution add-reference --path .
-msbuild /t:restore && msbuild
-```
-
-This produces a `.zip` solution file ready to import into your Power Platform environment.
+1. Go to [https://make.powerapps.com](https://make.powerapps.com)
+2. Select your environment
+3. Navigate to **Solutions** → **Import solution**
+4. Upload `dist/EditableGridView_1_0_0_0_managed.zip`
+5. Follow the import wizard — no publisher or dependency configuration is required
+6. After import, the `TSematho.EditableGridView` PCF control is available in:
+   - **Canvas Apps** — Add Component → Code components → Editable Grid View
+   - **Model-Driven Apps** — Component configuration on any view/grid
 
 ---
 

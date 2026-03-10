@@ -1,6 +1,12 @@
-# Build output
+# Build output (intermediate artifacts)
 out/
-dist/
+
+# dist/ contains the managed solution ZIP — keep the ZIP, ignore everything else
+dist/*
+!dist/*.zip
+
+# Managed solution staging (temp folder used during build)
+.solution-staging/
 
 # Node modules
 node_modules/
