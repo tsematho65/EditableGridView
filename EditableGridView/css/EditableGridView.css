@@ -1,0 +1,706 @@
+/* ============================================================
+   EditableGridView PCF Component - Fluent UI-inspired Styles
+   ============================================================ */
+
+/* ── CSS Variables / Tokens ───────────────────────────────── */
+:root,
+.egv-wrapper {
+  --egv-primary: #0078d4;
+  --egv-primary-dark: #005a9e;
+  --egv-primary-light: #eff6fc;
+  --egv-success: #107c10;
+  --egv-success-bg: #dff6dd;
+  --egv-danger: #a4262c;
+  --egv-danger-bg: #fde7e9;
+  --egv-warning: #d83b01;
+  --egv-warning-bg: #fed9cc;
+  --egv-info: #0078d4;
+  --egv-info-bg: #eff6fc;
+
+  --egv-bg: #ffffff;
+  --egv-surface: #faf9f8;
+  --egv-border: #e1dfdd;
+  --egv-border-strong: #c8c6c4;
+  --egv-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --egv-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.14);
+  --egv-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.18);
+
+  --egv-text-primary: #323130;
+  --egv-text-secondary: #605e5c;
+  --egv-text-disabled: #a19f9d;
+  --egv-text-link: #0078d4;
+
+  --egv-row-hover: #f3f2f1;
+  --egv-row-selected: #deecf9;
+  --egv-row-selected-hover: #c7e0f4;
+  --egv-row-dirty: #fff4ce;
+  --egv-cell-editing: #ffffff;
+
+  --egv-header-bg: #f3f2f1;
+  --egv-header-text: #323130;
+
+  --egv-radius-sm: 2px;
+  --egv-radius-md: 4px;
+  --egv-radius-lg: 8px;
+
+  --egv-font: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  --egv-font-size: 14px;
+  --egv-font-size-sm: 12px;
+  --egv-font-size-lg: 16px;
+
+  --egv-transition: 150ms ease;
+}
+
+/* ── Wrapper ──────────────────────────────────────────────── */
+.egv-wrapper {
+  font-family: var(--egv-font);
+  font-size: var(--egv-font-size);
+  color: var(--egv-text-primary);
+  background: var(--egv-bg);
+  border: 1px solid var(--egv-border);
+  border-radius: var(--egv-radius-lg);
+  box-shadow: var(--egv-shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  max-height: 100%;
+}
+
+/* ── Toolbar ──────────────────────────────────────────────── */
+.egv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--egv-bg);
+  border-bottom: 1px solid var(--egv-border);
+  flex-wrap: wrap;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.egv-title {
+  font-size: var(--egv-font-size-lg);
+  font-weight: 600;
+  color: var(--egv-text-primary);
+  white-space: nowrap;
+}
+
+.egv-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ───────────────────────────────────────────────── */
+.egv-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.egv-search-icon {
+  position: absolute;
+  left: 8px;
+  color: var(--egv-text-secondary);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.egv-search-input {
+  font-family: var(--egv-font);
+  font-size: var(--egv-font-size);
+  color: var(--egv-text-primary);
+  background: var(--egv-bg);
+  border: 1px solid var(--egv-border-strong);
+  border-radius: var(--egv-radius-md);
+  padding: 5px 10px 5px 28px;
+  outline: none;
+  width: 220px;
+  transition: border-color var(--egv-transition), box-shadow var(--egv-transition);
+}
+
+.egv-search-input:focus {
+  border-color: var(--egv-primary);
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+}
+
+.egv-search-input::placeholder {
+  color: var(--egv-text-disabled);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.egv-btn {
+  font-family: var(--egv-font);
+  font-size: var(--egv-font-size-sm);
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--egv-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--egv-transition), border-color var(--egv-transition),
+    box-shadow var(--egv-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.egv-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--egv-primary);
+}
+
+.egv-btn-primary {
+  background: var(--egv-primary);
+  color: #ffffff;
+  border-color: var(--egv-primary);
+}
+
+.egv-btn-primary:hover {
+  background: var(--egv-primary-dark);
+  border-color: var(--egv-primary-dark);
+}
+
+.egv-btn-secondary {
+  background: var(--egv-bg);
+  color: var(--egv-text-primary);
+  border-color: var(--egv-border-strong);
+}
+
+.egv-btn-secondary:hover {
+  background: var(--egv-surface);
+  border-color: var(--egv-primary);
+  color: var(--egv-primary);
+}
+
+.egv-btn-success {
+  background: var(--egv-success);
+  color: #ffffff;
+  border-color: var(--egv-success);
+}
+
+.egv-btn-success:hover {
+  background: #0b6a0b;
+  border-color: #0b6a0b;
+}
+
+.egv-btn-danger {
+  background: var(--egv-danger);
+  color: #ffffff;
+  border-color: var(--egv-danger);
+}
+
+.egv-btn-danger:hover {
+  background: #8b1a1e;
+  border-color: #8b1a1e;
+}
+
+.egv-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Icon buttons (row-level actions) ────────────────────── */
+.egv-icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--egv-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--egv-text-secondary);
+  transition: background var(--egv-transition), color var(--egv-transition);
+  outline: none;
+}
+
+.egv-icon-btn:hover {
+  background: var(--egv-row-hover);
+  color: var(--egv-text-primary);
+}
+
+.egv-icon-btn--delete:hover {
+  background: var(--egv-danger-bg);
+  color: var(--egv-danger);
+}
+
+.egv-icon-btn--revert:hover {
+  background: var(--egv-warning-bg);
+  color: var(--egv-warning);
+}
+
+.egv-icon-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--egv-primary);
+}
+
+/* ── Table wrapper ────────────────────────────────────────── */
+.egv-table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  flex: 1;
+  max-height: calc(100vh - 160px);
+}
+
+/* ── Table ────────────────────────────────────────────────── */
+.egv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.egv-th {
+  background: var(--egv-header-bg);
+  color: var(--egv-header-text);
+  font-weight: 600;
+  font-size: var(--egv-font-size-sm);
+  padding: 0;
+  border-bottom: 2px solid var(--egv-border-strong);
+  border-right: 1px solid var(--egv-border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  user-select: none;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.egv-th:last-child {
+  border-right: none;
+}
+
+.egv-th:hover {
+  background: #e8e6e5;
+}
+
+.egv-th-check,
+.egv-th-actions {
+  cursor: default;
+  width: 44px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.egv-th-actions {
+  width: 80px;
+  min-width: 80px;
+  font-size: var(--egv-font-size-sm);
+}
+
+.egv-th-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  gap: 4px;
+}
+
+.egv-th-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.egv-sort-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: var(--egv-text-disabled);
+  transition: color var(--egv-transition);
+}
+
+.egv-sort-icon--active {
+  color: var(--egv-primary);
+}
+
+/* ── Table rows ───────────────────────────────────────────── */
+.egv-tr {
+  transition: background var(--egv-transition);
+  animation: egv-row-in 200ms ease;
+}
+
+@keyframes egv-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.egv-tr:hover {
+  background: var(--egv-row-hover);
+}
+
+.egv-tr:hover .egv-icon-btn {
+  opacity: 1;
+}
+
+.egv-tr--selected {
+  background: var(--egv-row-selected) !important;
+}
+
+.egv-tr--selected:hover {
+  background: var(--egv-row-selected-hover) !important;
+}
+
+.egv-tr--dirty {
+  background: var(--egv-row-dirty) !important;
+}
+
+.egv-tr--dirty:hover {
+  background: #fde8a0 !important;
+}
+
+.egv-tr--dirty td:first-child {
+  border-left: 3px solid var(--egv-warning) !important;
+}
+
+/* New rows get a green left border */
+.egv-tr--new td:first-child {
+  border-left: 3px solid var(--egv-success) !important;
+}
+
+/* ── Table cells ──────────────────────────────────────────── */
+.egv-td {
+  padding: 0;
+  border-bottom: 1px solid var(--egv-border);
+  border-right: 1px solid var(--egv-border);
+  vertical-align: middle;
+  font-size: var(--egv-font-size);
+  color: var(--egv-text-primary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 0; /* Needed for text-overflow in table cells */
+}
+
+.egv-td:last-child {
+  border-right: none;
+}
+
+.egv-td-check {
+  width: 44px;
+  min-width: 44px;
+  text-align: center;
+  padding: 8px;
+}
+
+.egv-td-actions {
+  width: 80px;
+  min-width: 80px;
+  text-align: center;
+  padding: 4px 8px;
+}
+
+.egv-td-empty {
+  text-align: center;
+  padding: 32px;
+  color: var(--egv-text-secondary);
+  font-style: italic;
+}
+
+.egv-td--editable {
+  cursor: text;
+}
+
+.egv-td--editable:hover .egv-cell-value {
+  background: rgba(0, 120, 212, 0.05);
+  border-radius: var(--egv-radius-sm);
+}
+
+/* ── Cell value ───────────────────────────────────────────── */
+.egv-cell-value {
+  display: block;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background var(--egv-transition);
+  border-radius: var(--egv-radius-sm);
+}
+
+.egv-cell-value--empty {
+  color: var(--egv-text-disabled);
+  font-style: italic;
+}
+
+.egv-cell-value--changed {
+  position: relative;
+}
+
+.egv-cell-value--changed::after {
+  content: "•";
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  color: var(--egv-warning);
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* ── Cell input (editing state) ───────────────────────────── */
+.egv-cell-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: var(--egv-cell-editing);
+  font-family: var(--egv-font);
+  font-size: var(--egv-font-size);
+  color: var(--egv-text-primary);
+  padding: 7px 12px;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 2px var(--egv-primary) inset;
+}
+
+/* ── Checkbox ─────────────────────────────────────────────── */
+.egv-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--egv-primary);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.egv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--egv-surface);
+  border-top: 1px solid var(--egv-border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.egv-footer-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--egv-font-size-sm);
+  color: var(--egv-text-secondary);
+}
+
+.egv-record-count {
+  color: var(--egv-text-secondary);
+}
+
+.egv-dirty-badge {
+  background: var(--egv-warning-bg);
+  color: var(--egv-warning);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.egv-selected-badge {
+  background: var(--egv-info-bg);
+  color: var(--egv-info);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+/* ── Pagination ───────────────────────────────────────────── */
+.egv-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.egv-page-btn {
+  font-family: var(--egv-font);
+  font-size: var(--egv-font-size-sm);
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--egv-border-strong);
+  border-radius: var(--egv-radius-sm);
+  background: var(--egv-bg);
+  color: var(--egv-text-primary);
+  cursor: pointer;
+  transition: background var(--egv-transition), border-color var(--egv-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.egv-page-btn:hover:not(:disabled) {
+  background: var(--egv-row-hover);
+  border-color: var(--egv-primary);
+  color: var(--egv-primary);
+}
+
+.egv-page-btn--active {
+  background: var(--egv-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--egv-primary) !important;
+  font-weight: 600;
+}
+
+.egv-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.egv-page-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--egv-primary);
+}
+
+.egv-page-ellipsis {
+  color: var(--egv-text-secondary);
+  padding: 0 4px;
+}
+
+/* ── Status bar ───────────────────────────────────────────── */
+.egv-status-bar {
+  padding: 10px 16px;
+  font-size: var(--egv-font-size-sm);
+  font-weight: 600;
+  animation: egv-slide-in 200ms ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes egv-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.egv-status-bar--success {
+  background: var(--egv-success-bg);
+  color: var(--egv-success);
+  border-top: 1px solid #c3e6c3;
+}
+
+.egv-status-bar--error {
+  background: var(--egv-danger-bg);
+  color: var(--egv-danger);
+  border-top: 1px solid #f5c6cb;
+}
+
+.egv-status-bar--info {
+  background: var(--egv-info-bg);
+  color: var(--egv-info);
+  border-top: 1px solid #c7e0f4;
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.egv-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  text-align: center;
+  color: var(--egv-text-secondary);
+  gap: 12px;
+}
+
+.egv-empty-icon {
+  color: var(--egv-border-strong);
+}
+
+.egv-empty-title {
+  font-size: var(--egv-font-size-lg);
+  font-weight: 600;
+  color: var(--egv-text-primary);
+}
+
+.egv-empty-subtitle {
+  font-size: var(--egv-font-size);
+  color: var(--egv-text-secondary);
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+/* ── Scrollbar styling (webkit) ───────────────────────────── */
+.egv-table-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.egv-table-wrapper::-webkit-scrollbar-track {
+  background: var(--egv-surface);
+}
+
+.egv-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--egv-border-strong);
+  border-radius: 4px;
+}
+
+.egv-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--egv-text-disabled);
+}
+
+/* ── Responsive adjustments ───────────────────────────────── */
+@media (max-width: 600px) {
+  .egv-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .egv-search-input {
+    width: 100%;
+  }
+
+  .egv-toolbar-actions {
+    width: 100%;
+  }
+
+  .egv-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+/* ── Focus-visible accessibility ─────────────────────────── */
+.egv-table:focus-visible {
+  outline: 2px solid var(--egv-primary);
+}
+
+.egv-td--editable:focus-visible {
+  outline: 2px solid var(--egv-primary);
+  outline-offset: -2px;
+}
+
+/* ── High contrast support ────────────────────────────────── */
+@media (forced-colors: active) {
+  .egv-wrapper {
+    border: 1px solid ButtonText;
+  }
+  .egv-btn-primary {
+    forced-color-adjust: none;
+    background: ButtonText;
+    color: ButtonFace;
+  }
+  .egv-cell-input {
+    forced-color-adjust: none;
+    outline: 2px solid Highlight;
+  }
+}

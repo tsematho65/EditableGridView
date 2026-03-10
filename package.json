@@ -1,0 +1,25 @@
+{
+  "name": "pcf-project",
+  "version": "1.0.0",
+  "description": "EditableGridView PCF Component for SharePoint List Data",
+  "scripts": {
+    "build": "pcf-scripts build",
+    "clean": "pcf-scripts clean",
+    "lint": "pcf-scripts lint",
+    "lint:fix": "pcf-scripts lint --fix",
+    "rebuild": "pcf-scripts rebuild",
+    "start": "pcf-scripts start",
+    "start:watch": "pcf-scripts start watch",
+    "refreshTypes": "pcf-scripts refreshTypes"
+  },
+  "devDependencies": {
+    "@microsoft/eslint-plugin-power-apps": "^0.2.18",
+    "@types/node": "^18.19.130",
+    "@types/react": "^17.0.0",
+    "eslint": "^8.56.0",
+    "pcf-scripts": "^1.51.1",
+    "pcf-start": "^1.51.1",
+    "typescript": "^4.9.5"
+  },
+  "license": "MIT"
+}
